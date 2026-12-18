@@ -999,7 +999,10 @@
     }
   }
   function fResumeDraft(){if(fPendingDraft)fApplyDraft(fPendingDraft);fPendingDraft=null;document.getElementById('fResumeBar').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
-  function fDiscardDraft(){fClearDraft();fPendingDraft=null;document.getElementById('fResumeBar').style.display='none';}
+  function fDiscardDraft(){
+    if(!confirm('Start fresh? This permanently deletes your saved application. This cannot be undone.'))return;
+    fClearDraft();fPendingDraft=null;document.getElementById('fResumeBar').style.display='none';
+  }
   function fSaveExit(){
     fSaveDraft();
     var b=document.querySelector('.fsavebtn');
