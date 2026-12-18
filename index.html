@@ -163,6 +163,23 @@
   .gate-back{background:none;border:none;font-size:13px;color:var(--gray-text);cursor:pointer;font-family:'Source Sans 3',sans-serif;text-decoration:underline;}
   .gate-back:hover{color:var(--slate);}
   .gate-hint{font-size:12px;color:var(--gray-text);margin-top:20px;padding-top:20px;border-top:1px solid var(--gray-light);}
+  /* "What to have ready" panel beside the access-code card */
+  .gate-layout{display:flex;gap:28px;align-items:stretch;justify-content:center;flex-wrap:wrap;max-width:1060px;width:100%;}
+  .gate-layout .gate-card{flex:1 1 400px;align-self:flex-start;}
+  .gate-prep{flex:1 1 440px;max-width:520px;background:var(--cream);border-radius:10px;padding:40px 40px 32px;box-shadow:0 20px 60px rgba(0,0,0,0.25);text-align:left;}
+  .gate-prep-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--slate);margin-bottom:6px;}
+  .gate-prep-sub{font-size:13.5px;color:var(--gray-text);line-height:1.6;margin-bottom:20px;}
+  .gate-prep-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--gray-light);}
+  .gate-prep-item:last-of-type{border-bottom:none;}
+  .gate-prep-check{flex:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:var(--white);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .gate-prep-text{font-size:13.5px;color:var(--slate);line-height:1.55;}
+  .gate-prep-text strong{color:var(--slate);}
+  .gate-prep-text .gp-note{display:block;font-size:12px;color:var(--gray-text);margin-top:1px;}
+  .gate-prep-later{margin-top:20px;background:var(--tan-pale);border-left:4px solid var(--tan);border-radius:4px;padding:14px 16px;}
+  .gate-prep-later-title{font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--maroon);margin-bottom:8px;}
+  .gate-prep-later-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--slate);line-height:1.55;padding:4px 0;}
+  .gate-prep-later-item .gp-clock{flex:none;color:var(--maroon);font-weight:700;}
+  @media(max-width:920px){.gate-layout{max-width:520px;}.gate-prep{padding:32px 28px 26px;}}
   /* Lock badge on pre-filled fields */
   .field-locked{background:var(--tan-pale)!important;color:var(--slate)!important;cursor:default!important;}
   .lock-badge{display:inline-block;font-size:11px;font-weight:600;color:var(--green);background:#E8F5E8;padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;}
@@ -1203,6 +1220,7 @@
 
 
 <div class="gate-page" id="gatePage">
+  <div class="gate-layout">
   <div class="gate-card">
     <div class="gate-logo"><img src="https://i.imgur.com/placeholder.png" onerror="this.style.display='none'" alt="AMKO Capital" /></div>
     <div class="gate-title">AMKO Lease Advantage</div>
@@ -1214,6 +1232,21 @@
     <button class="gate-btn" id="gateBtn" onclick="fValidateCode()">Continue to Application &rarr;</button>
     <button class="gate-back" onclick="fGateBack()">&#8592; Return to website</button>
     <p class="gate-hint">Don't have an access code? <a href="#contact" onclick="fGateBack();setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),400);return false;" style="color:var(--maroon);font-weight:600;">Contact us to request access</a></p>
+  </div>
+  <div class="gate-prep">
+    <div class="gate-prep-title">What to Have Ready</div>
+    <p class="gate-prep-sub">The application takes about five minutes. Gathering these items before you start will let you finish in one sitting.</p>
+    <div class="gate-prep-item"><div class="gate-prep-check">&#10003;</div><div class="gate-prep-text"><strong>Entity details</strong> &mdash; legal name, address, county, and Federal Tax ID (EIN).</div></div>
+    <div class="gate-prep-item"><div class="gate-prep-check">&#10003;</div><div class="gate-prep-text"><strong>Taxable value of your entity</strong><span class="gp-note">If you are unsure, your County Auditor can provide this.</span></div></div>
+    <div class="gate-prep-item"><div class="gate-prep-check">&#10003;</div><div class="gate-prep-text"><strong>Lease request details</strong> &mdash; the equipment or project, total amount to finance, preferred term and payment frequency, and the vendor or supplier name.</div></div>
+    <div class="gate-prep-item"><div class="gate-prep-check">&#10003;</div><div class="gate-prep-text"><strong>Three years of audited financial statements</strong> &mdash; PDF format, your three most recently completed years.</div></div>
+    <div class="gate-prep-item"><div class="gate-prep-check">&#10003;</div><div class="gate-prep-text"><strong>Answers to three quick disclosure questions</strong> &mdash; whether your entity expects to issue more than $10 million in tax-exempt obligations this calendar year (Bank Qualified status), any prior default or non-appropriation, and whether your entity self-insures.</div></div>
+    <div class="gate-prep-later">
+      <div class="gate-prep-later-title">Can Be Provided After You Submit</div>
+      <div class="gate-prep-later-item"><span class="gp-clock">&#9719;</span><span><strong>Vendor quote or invoice</strong> &mdash; if you don't have it yet, submit anyway and AMKO Capital will follow up to collect it.</span></div>
+      <div class="gate-prep-later-item"><span class="gp-clock">&#9719;</span><span><strong>Bond counsel contact</strong> &mdash; if your entity doesn't have a preferred bond counsel, AMKO Capital will coordinate one for your transaction.</span></div>
+    </div>
+  </div>
   </div>
 </div>
 
