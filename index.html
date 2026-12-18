@@ -180,6 +180,16 @@
   .gate-prep-later-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--slate);line-height:1.55;padding:4px 0;}
   .gate-prep-later-item .gp-clock{flex:none;color:var(--maroon);font-weight:700;}
   @media(max-width:920px){.gate-layout{max-width:520px;}.gate-prep{padding:32px 28px 26px;}}
+  /* Save & resume */
+  .fsavebar{display:flex;justify-content:flex-end;margin-bottom:10px;}
+  .fsavebtn{background:var(--white);border:1px solid var(--gray-mid);color:var(--slate);font-size:13px;font-weight:600;padding:8px 14px;border-radius:4px;cursor:pointer;font-family:'Source Sans 3',sans-serif;transition:all 0.2s;}
+  .fsavebtn:hover{border-color:var(--maroon);color:var(--maroon);}
+  .fresume{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#EAF3EE;border:1px solid var(--green);border-left:4px solid var(--green);border-radius:4px;padding:16px 20px;margin-bottom:18px;font-size:14px;color:var(--slate);line-height:1.6;}
+  .fresume .frbtns{display:flex;gap:8px;margin-left:auto;}
+  .frb1{background:var(--green);color:var(--white);border:none;padding:10px 18px;font-size:13px;font-weight:700;border-radius:4px;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+  .frb1:hover{background:#245741;}
+  .frb2{background:none;border:1px solid var(--gray-mid);color:var(--gray-text);padding:10px 18px;font-size:13px;font-weight:600;border-radius:4px;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+  .frb2:hover{border-color:var(--slate);color:var(--slate);}
   /* Lock badge on pre-filled fields */
   .field-locked{background:var(--tan-pale)!important;color:var(--slate)!important;cursor:default!important;}
   .lock-badge{display:inline-block;font-size:11px;font-weight:600;color:var(--green);background:#E8F5E8;padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;}
@@ -882,7 +892,7 @@
 
   function fShowApp(){document.getElementById('mainSite').classList.add('hidden');document.getElementById('gatePage').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('gateCodeInput').focus(),300);}
   function fBackToSite(){document.getElementById('appPage').classList.remove('active');document.getElementById('gatePage').classList.remove('active');document.getElementById('mainSite').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-  function fGo(num){if(num>fCurSec&&!fValidate(fCurSec))return;document.getElementById('fsec'+fCurSec).classList.remove('active');document.getElementById('fsec'+num).classList.add('active');fUpdProg(num);fCurSec=num;window.scrollTo({top:0,behavior:'smooth'});}
+  function fGo(num){if(num>fCurSec&&!fValidate(fCurSec))return;document.getElementById('fsec'+fCurSec).classList.remove('active');document.getElementById('fsec'+num).classList.add('active');fUpdProg(num);fCurSec=num;window.scrollTo({top:0,behavior:'smooth'});if(fAccessCode)fSaveDraft();}
   function fUpdProg(num){for(let i=1;i<=5;i++){const c=document.getElementById('fsc'+i),l=document.getElementById('fsl'+i);if(i<num){c.className='fsc done';c.innerHTML='&#10003;';l.className='fsl done';if(i<=4)document.getElementById('fco'+i).className='fco done';}else if(i===num){c.className='fsc active';c.innerHTML=i;l.className='fsl active';}else{c.className='fsc pending';c.innerHTML=i;l.className='fsl pending';}}}
   function fChk(elId,fgId){const el=document.getElementById(elId),fg=document.getElementById(fgId);if(!el||!fg)return true;if(!el.value.trim()){fg.classList.add('herr');return false;}fg.classList.remove('herr');return true;}
   function fValidate(n){let ok=true;
@@ -933,13 +943,73 @@
       btn.textContent='Submitting application...';
       const payload={entityName:document.getElementById('fEntityName').value,address:document.getElementById('fAddress').value,city:document.getElementById('fCity').value,state:document.getElementById('fState').value,zip:document.getElementById('fZip').value,county:document.getElementById('fCounty').value,taxId:document.getElementById('fTaxId').value,taxableValue:fRawInt(document.getElementById('fTaxableValue').value),entityType:fEntType,contactName:document.getElementById('fContactName').value,contactTitle:document.getElementById('fContactTitle').value,contactPhone:document.getElementById('fContactPhone').value,contactEmail:document.getElementById('fContactEmail').value,equipmentType:(function(){var e=document.getElementById('fEquipType');return e.selectedIndex>0?e.options[e.selectedIndex].text:'';})(),leaseAmount:fRawNumber(document.getElementById('fLeaseAmount').value),leaseTerm:document.getElementById('fLeaseTerm').value,paymentFrequency:document.getElementById('fPaymentFrequency').value,leasePurpose:document.getElementById('fLeasePurpose').value,vendorName:document.getElementById('fVendorName').value,hasQuote:document.querySelector('input[name="fHasQuote"]:checked')?document.querySelector('input[name="fHasQuote"]:checked').value:'',hasBondCounsel:(function(){var b=document.querySelector('input[name="fHasBondCounsel"]:checked');return b?b.value:'';})(),bondCounselFirm:(function(){var b=document.querySelector('input[name="fHasBondCounsel"]:checked');return b&&b.value==='Yes'?document.getElementById('fBondCounselFirm').value.trim():'';})(),bondCounselContact:(function(){var b=document.querySelector('input[name="fHasBondCounsel"]:checked');return b&&b.value==='Yes'?document.getElementById('fBondCounselContact').value.trim():'';})(),bondCounselEmail:(function(){var b=document.querySelector('input[name="fHasBondCounsel"]:checked');return b&&b.value==='Yes'?document.getElementById('fBondCounselEmail').value.trim():'';})(),bondCounselPhone:(function(){var b=document.querySelector('input[name="fHasBondCounsel"]:checked');return b&&b.value==='Yes'?document.getElementById('fBondCounselPhone').value:'';})(),bankQualified:document.querySelector('input[name="fBq"]:checked')?document.querySelector('input[name="fBq"]:checked').value:'',priorDefault:document.querySelector('input[name="fPriorDef"]:checked')?document.querySelector('input[name="fPriorDef"]:checked').value:'',selfInsure:document.querySelector('input[name="fSelfIns"]:checked')?document.querySelector('input[name="fSelfIns"]:checked').value:'',sigName:document.getElementById('fSigName').value,sigTitle:document.getElementById('fSigTitle').value,sigDate:document.getElementById('fSigDate').textContent,accessCode:fAccessCode,isTestEntity:fIsTestEntity,fs1Name:document.getElementById('ffs1').files[0].name,fs2Name:document.getElementById('ffs2').files[0].name,fs3Name:document.getElementById('ffs3').files[0].name,fs1Data:fs1b64,fs2Data:fs2b64,fs3Data:fs3b64,quoteName:quoteFile?quoteFile.name:'',quoteData:quoteb64};
       fetch('https://default4b7f706d9033497ab32a4d92301020.93.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/7e43ea0bc89643b6a70c08c211beb696/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xZfVfbnBB79tCbhjrjjD84bUJyyz7oBdA2njbNmPiD8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(()=>{document.getElementById('fsec5').classList.remove('active');document.getElementById('fSuccess').classList.add('sh');fUpdProg(6);window.scrollTo({top:0,behavior:'smooth'});})
+      .then(()=>{fClearDraft();document.getElementById('fsec5').classList.remove('active');document.getElementById('fSuccess').classList.add('sh');fUpdProg(6);window.scrollTo({top:0,behavior:'smooth'});})
       .catch(()=>{btn.textContent='Submit Application ✓';btn.disabled=false;alert('There was an error submitting your application. Please try again or contact AMKO Capital at info@amkocap.com');});
     }).catch(()=>{btn.textContent='Submit Application ✓';btn.disabled=false;alert('There was an error reading your files. Please try again.');});}
 
   // ── Access code gate ──────────────────────────────────────────────────────
   var fAccessCode = '';
   var fIsTestEntity = false;
+
+  // ── Save & resume ─────────────────────────────────────────────────────────
+  // The draft is kept in this browser's localStorage, keyed by access code, so
+  // an entity can Save & Exit and pick the application back up after signing in
+  // again with the same code on the same device. Uploaded files are never kept.
+  var fRestoring = false;
+  var fPendingDraft = null;
+  var fDraftTimer = null;
+  function fDraftKey(){return 'amkoLeaseDraft:'+fAccessCode;}
+  function fCollectDraft(){
+    var d={savedAt:new Date().toISOString(),sec:fCurSec,fields:{},radios:{}};
+    document.querySelectorAll('#appPage input[id], #appPage select[id], #appPage textarea[id]').forEach(function(el){
+      if(el.type==='file'||el.type==='radio')return;
+      if(el.value)d.fields[el.id]=el.value;
+    });
+    ['fHasQuote','fHasBondCounsel','fBq','fPriorDef','fSelfIns'].forEach(function(n){
+      var c=document.querySelector('input[name="'+n+'"]:checked');
+      if(c)d.radios[n]=c.value;
+    });
+    return d;
+  }
+  function fSaveDraft(){if(!fAccessCode)return;try{localStorage.setItem(fDraftKey(),JSON.stringify(fCollectDraft()));}catch(e){}}
+  function fClearDraft(){try{localStorage.removeItem(fDraftKey());}catch(e){}}
+  function fQueueSave(){if(fRestoring||!fAccessCode)return;clearTimeout(fDraftTimer);fDraftTimer=setTimeout(fSaveDraft,600);}
+  function fApplyDraft(d){
+    fRestoring=true;
+    Object.keys(d.fields||{}).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&!el.readOnly&&!el.disabled)el.value=d.fields[id];
+    });
+    Object.keys(d.radios||{}).forEach(function(n){
+      var inp=document.querySelector('input[name="'+n+'"][value="'+d.radios[n]+'"]');
+      if(inp){inp.checked=true;inp.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+    fTogOtherTerm();
+    var sec=Math.min(Math.max(d.sec||1,1),5);
+    if(sec!==fCurSec){document.getElementById('fsec'+fCurSec).classList.remove('active');document.getElementById('fsec'+sec).classList.add('active');fUpdProg(sec);fCurSec=sec;}
+    fRestoring=false;
+  }
+  function fCheckDraft(){
+    var d=null;try{d=JSON.parse(localStorage.getItem(fDraftKey())||'null');}catch(e){}
+    if(d&&d.fields&&Object.keys(d.fields).length){
+      fPendingDraft=d;
+      var dt=new Date(d.savedAt);
+      document.getElementById('fResumeDate').textContent=isNaN(dt)?'an earlier visit':dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      document.getElementById('fResumeBar').style.display='flex';
+    }
+  }
+  function fResumeDraft(){if(fPendingDraft)fApplyDraft(fPendingDraft);fPendingDraft=null;document.getElementById('fResumeBar').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+  function fDiscardDraft(){fClearDraft();fPendingDraft=null;document.getElementById('fResumeBar').style.display='none';}
+  function fSaveExit(){
+    fSaveDraft();
+    var b=document.querySelector('.fsavebtn');
+    if(b)b.textContent='\u2713 Saved — signing out...';
+    setTimeout(function(){location.reload();},700);
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var ap=document.getElementById('appPage');
+    if(ap){ap.addEventListener('input',fQueueSave);ap.addEventListener('change',fQueueSave);}
+  });
 
   // Auto-insert hyphens: AMKO-XXXX-XXXX. Strips non-alphanumerics, regroups,
   // dash appears only when the next group has a character (keeps backspace natural).
@@ -1040,6 +1110,7 @@
     const d=new Date();
     const el=document.getElementById('fSigDate');
     if(el)el.textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    fCheckDraft();
   }
 
   // ── Payment Calculator ────────────────────────────────────────────────────
@@ -1254,6 +1325,8 @@
 <div class="phf"><div class="ey">AMKO Lease Advantage</div><h1>Apply for the AMKO Lease Advantage</h1><p>Complete this five-minute application to get your lease opportunity in front of our bank network. There is no application fee and no obligation to accept any offer.</p></div>
 <div class="atb"><div class="ati">&#10003; No Application Fee</div><div class="atd"></div><div class="ati">&#10003; Bank Responses in 7 Days</div><div class="atd"></div><div class="ati">&#10003; No Obligation to Accept</div><div class="atd"></div><div class="ati">&#10003; Secure &amp; Confidential</div></div>
 <div class="fwrap">
+<div class="fresume" id="fResumeBar" style="display:none;"><div style="flex:1;min-width:240px;"><strong>Welcome back.</strong> We found an application you saved on <span id="fResumeDate"></span>. You can pick up where you left off &mdash; for your security, uploaded files are not kept, so please re-attach any documents before submitting.</div><div class="frbtns"><button class="frb1" onclick="fResumeDraft()">Resume Application</button><button class="frb2" onclick="fDiscardDraft()">Start Fresh</button></div></div>
+<div class="fsavebar"><button class="fsavebtn" onclick="fSaveExit()" title="Your answers are saved in this browser. Sign back in with your access code to continue.">&#128427; Save &amp; Exit &mdash; finish later</button></div>
 <div class="fpb"><div class="fps"><div class="fpi"><div class="fsc active" id="fsc1">1</div><div class="fsl active" id="fsl1">Entity</div></div><div class="fco" id="fco1"></div></div><div class="fps"><div class="fpi"><div class="fsc pending" id="fsc2">2</div><div class="fsl pending" id="fsl2">Contact</div></div><div class="fco" id="fco2"></div></div><div class="fps"><div class="fpi"><div class="fsc pending" id="fsc3">3</div><div class="fsl pending" id="fsl3">Lease Request</div></div><div class="fco" id="fco3"></div></div><div class="fps"><div class="fpi"><div class="fsc pending" id="fsc4">4</div><div class="fsl pending" id="fsl4">Disclosures</div></div><div class="fco" id="fco4"></div></div><div class="fps"><div class="fpi"><div class="fsc pending" id="fsc5">5</div><div class="fsl pending" id="fsl5">Financials</div></div></div></div>
 <div class="fsec active" id="fsec1"><div class="fsh"><div class="fsn">1</div><div><div class="fst">Entity Information</div><div class="fss">Tell us about your municipality or government entity</div></div></div><div class="fbody"><div class="fg c1" style="margin-bottom:20px;"><div class="fgp" id="ffg-entityName"><label>Legal Name of Entity / Obligor <span class="req">*</span></label><input type="text" id="fEntityName" placeholder="e.g. City of Fargo" /><div class="ferr">Please enter the legal name of your entity</div></div></div><div class="fg c1" style="margin-bottom:20px;"><div class="fgp" id="ffg-address"><label>Street Address <span class="req">*</span></label><input type="text" id="fAddress" placeholder="123 Main Street" /><div class="ferr">Please enter your address</div></div></div><div class="fg c3" style="margin-bottom:20px;"><div class="fgp" id="ffg-city"><label>City <span class="req">*</span></label><input type="text" id="fCity" placeholder="City" /><div class="ferr">Required</div></div><div class="fgp" id="ffg-state"><label>State <span class="req">*</span></label><select id="fState"><option value="">Select state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select><div class="ferr">Required</div></div><div class="fgp" id="ffg-zip"><label>Zip Code <span class="req">*</span></label><input type="text" id="fZip" placeholder="58103" maxlength="10" /><div class="ferr">Required</div></div></div><div class="fg c2" style="margin-bottom:20px;"><div class="fgp" id="ffg-county"><label>County <span class="req">*</span></label><input type="text" id="fCounty" placeholder="e.g. Cass County" /><div class="ferr">Required</div></div><div class="fgp" id="ffg-taxId"><label>Federal Tax ID # <span class="req">*</span></label><input type="text" id="fTaxId" placeholder="XX-XXXXXXX" maxlength="10" oninput="fFmtTaxId(this)" /><div class="fhint">Format: XX-XXXXXXX</div><div class="ferr">Please enter your Federal Tax ID</div></div></div><div class="fg c1" style="margin-bottom:20px;"><div class="fgp" id="ffg-taxableValue"><label>Taxable Value of Entity <span class="req">*</span></label><input type="text" id="fTaxableValue" placeholder="e.g. $45,000,000" oninput="fFmtTaxable(this)" /><div class="fhint">&#9432; If you are unsure of this value, please contact the County Auditor in which your entity resides.</div><div class="ferr">Please enter the taxable value</div></div></div><div class="fdiv"></div><div style="margin-bottom:12px;"><label style="font-size:13px;font-weight:600;color:var(--slate);">Type of Entity <span style="color:var(--maroon);">*</span></label><div style="font-size:12px;color:var(--gray-text);margin:4px 0 10px;">Select the option that best describes your entity</div></div><div class="eog"><div class="eoo" onclick="fSelEnt(this,'City')"><input type="radio" name="fEntType" value="City"><span>City</span></div><div class="eoo" onclick="fSelEnt(this,'County')"><input type="radio" name="fEntType" value="County"><span>County</span></div><div class="eoo" onclick="fSelEnt(this,'Township')"><input type="radio" name="fEntType" value="Township"><span>Township</span></div><div class="eoo" onclick="fSelEnt(this,'School District')"><input type="radio" name="fEntType" value="School District"><span>School District</span></div><div class="eoo" onclick="fSelEnt(this,'Special District')"><input type="radio" name="fEntType" value="Special District"><span>Special District</span></div><div class="eoo" onclick="fSelEnt(this,'Town')"><input type="radio" name="fEntType" value="Town"><span>Town</span></div><div class="eoo" onclick="fSelEnt(this,'State Agency')"><input type="radio" name="fEntType" value="State Agency"><span>State Agency</span></div><div class="eoo" onclick="fSelEnt(this,'Other')"><input type="radio" name="fEntType" value="Other"><span>Other</span></div></div><div id="fEntTypeErr" style="font-size:12px;color:#C0392B;display:none;margin-top:8px;">Please select your entity type</div><div class="cnd" id="fOtherEntBox" style="margin-top:16px;"><div class="fgp"><label>Please describe your entity type <span class="req">*</span></label><input type="text" id="fOtherEnt" placeholder="e.g. Solid Waste District, Housing Authority" /></div></div><div class="fnav"><div></div><button class="fnx" onclick="fGo(2)">Continue to Contact Information &rarr;</button></div></div></div>
 <div class="fsec" id="fsec2"><div class="fsh"><div class="fsn">2</div><div><div class="fst">Contact Information</div><div class="fss">Who should AMKO Capital contact regarding this application?</div></div></div><div class="fbody"><div class="fg c2" style="margin-bottom:20px;"><div class="fgp" id="ffg-contactName"><label>Contact Name <span class="req">*</span></label><input type="text" id="fContactName" placeholder="First and last name" /><div class="ferr">Please enter the contact name</div></div><div class="fgp" id="ffg-contactTitle"><label>Title <span class="req">*</span></label><input type="text" id="fContactTitle" placeholder="e.g. Finance Director" /><div class="ferr">Please enter your title</div></div></div><div class="fg c2" style="margin-bottom:20px;"><div class="fgp" id="ffg-contactPhone"><label>Phone Number <span class="req">*</span></label><input type="tel" id="fContactPhone" placeholder="(701) 555-0123" maxlength="14" oninput="fFmtPhone(this)" /><div class="ferr">Please enter a phone number</div></div><div class="fgp" id="ffg-contactEmail"><label>Email Address <span class="req">*</span></label><input type="email" id="fContactEmail" placeholder="you@entity.gov" /><div class="ferr">Please enter a valid email address</div></div></div><div class="fnav"><button class="fbk" onclick="fGo(1)">&larr; Back</button><button class="fnx" onclick="fGo(3)">Continue to Lease Request &rarr;</button></div></div></div>
